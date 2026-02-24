@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ralphner - To Do List</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="todolist.css">
+</head>
+<body>
+	<main class="app">
+		<header class="app-header">
+			<h1>To-Do List</h1>
+		</header>
+
+		<section class="todo-card" aria-label="To-do manager">
+			<form id="todo-form" class="todo-form" autocomplete="off">
+				<div class="input-main">
+					<label for="todo-input" class="sr-only">Add a task</label>
+					<input id="todo-input" type="text" placeholder="What do you need to do?" maxlength="120" required>
+				</div>
+				<div class="input-extras">
+					<label for="status-input" class="sr-only">Task status</label>
+					<select id="status-input" class="task-select">
+						<option value="pending">Pending</option>
+						<option value="in-progress">In Progress</option>
+						<option value="completed">Completed</option>
+					</select>
+					<label for="priority-input" class="sr-only">Task priority</label>
+					<select id="priority-input" class="task-select">
+						<option value="medium">Medium Priority</option>
+						<option value="high">High Priority</option>
+						<option value="low">Low Priority</option>
+					</select>
+					<button type="submit" id="add-btn">Add Task</button>
+				</div>
+			</form>
+
+			<div class="todo-controls">
+				<div class="filters" role="group" aria-label="Filter tasks">
+					<button type="button" class="filter-btn active" data-filter="all">All</button>
+					<button type="button" class="filter-btn" data-filter="pending">Pending</button>
+					<button type="button" class="filter-btn" data-filter="in-progress">In Progress</button>
+					<button type="button" class="filter-btn" data-filter="completed">Completed</button>
+					<button type="button" class="filter-btn" data-filter="high">High Priority</button>
+				</div>
+				<button type="button" id="clear-completed" class="clear-btn">Clear Completed</button>
+			</div>
+
+			<ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+			<footer class="todo-footer">
+				<span id="items-left">0 pending</span>
+				<span id="items-progress" class="stat-chip">0 in progress</span>
+				<span id="items-done" class="stat-chip">0 completed</span>
+			</footer>
+		</section>
+	</main>
+
+	<script src="todolist.js"></script>
+</body>
+</html>
